@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Security policy and incident response | SprintStamp</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#172b4d}h1,h2{line-height:1.25}code{background:#f4f5f7;padding:1px 4px;border-radius:3px}nav a{margin-right:14px}footer{margin-top:48px;color:#6b778c;font-size:14px}</style></head><body><nav><a href="../docs/">Docs</a><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../security/">Security</a></nav><h1>Security policy and incident response</h1>
+<h2>Architecture</h2><p>SprintStamp runs only on Atlassian Forge (Runs on Atlassian). It has no external servers, no egress, no stored credentials or secrets, and four scopes: <code>read:jira-work</code>, <code>read:sprint:jira-software</code>, <code>write:app-data:jira</code>, <code>storage:app</code>.</p>
+<h2>Practices</h2><ul>
+<li>Background sync runs as the app because Jira events have no user. User-facing reads check the viewer's Browse projects permission first. The admin page is shown only to Jira admins.</li>
+<li>Dependencies are checked with <code>npm audit</code> before every release; critical and high findings are fixed before deploy. Code changes are unit tested and linted.</li>
+<li>Logs contain no personal data and no issue content.</li>
+<li>Only the developer's Atlassian account, protected by two-step verification, can deploy.</li></ul>
+<h2>Reporting a vulnerability</h2><p>Email <a href="mailto:support@sprintstamp.com">support@sprintstamp.com</a>. We acknowledge within 2 business days and do not take legal action against good-faith research.</p>
+<h2>Incident response</h2><ol>
+<li>Triage within 1 business day; rate severity using CVSS.</li>
+<li>Contain: ship a fix or disable the affected feature with a new deploy. Targets: critical within 7 days, high within 28 days, and never later than Atlassian's Marketplace security bug fix SLAs.</li>
+<li>Notify affected customers and Atlassian (through the Developer and Marketplace Support portal) within 72 hours of confirming a data incident.</li>
+<li>Review the root cause and record what changed.</li></ol>
+<footer>SprintStamp is made by Madiaz. Jira is a trademark of Atlassian; SprintStamp is not made or endorsed by Atlassian. Last updated: December 2026.</footer></body></html>

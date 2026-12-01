@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SprintStamp for Jira: documentation | SprintStamp</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#172b4d}h1,h2{line-height:1.25}code{background:#f4f5f7;padding:1px 4px;border-radius:3px}nav a{margin-right:14px}footer{margin-top:48px;color:#6b778c;font-size:14px}</style></head><body><nav><a href="../docs/">Docs</a><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../security/">Security</a></nav><h1>SprintStamp for Jira: documentation</h1>
+<p>SprintStamp adds seven read-only, JQL-searchable fields to Jira Cloud so you can filter, export and automate on sprint dates, scope change and carry-over.</p>
+<h2>Fields</h2><ul>
+<li><b>Sprint Start Date</b>, <b>Sprint End Date</b>, <b>Sprint Completed Date</b>: dates of the issue's current or most recent sprint.</li>
+<li><b>Added To Sprint At</b>: when the issue joined its current sprint.</li>
+<li><b>Added After Sprint Start</b>: Yes when the issue joined after the sprint started (scope creep).</li>
+<li><b>Last Removed From Sprint At</b>: last time the issue left an active sprint.</li>
+<li><b>Sprint Count</b>: number of distinct sprints the issue was in while they were active (carry-over).</li></ul>
+<h2>Setup</h2><ol>
+<li>Install SprintStamp from the Atlassian Marketplace (site admin).</li>
+<li>Open <b>Jira settings &gt; Apps &gt; SprintStamp</b> and select <b>Run backfill</b> once. New sprint changes update automatically after that.</li>
+<li>Open any issue and select the <b>SprintStamp</b> button to see the values. In company-managed projects you can also add the fields to screens.</li></ol>
+<h2>JQL examples</h2><ul>
+<li><code>"Added After Sprint Start" = Yes AND sprint in openSprints()</code></li>
+<li><code>"Sprint Count" &gt;= 3 AND statusCategory != Done</code></li>
+<li><code>"Sprint Start Date" &gt;= startOfMonth(-1)</code></li>
+<li><code>"Last Removed From Sprint At" &gt;= -14d</code></li></ul>
+<h2>Known limits</h2><ul>
+<li>Values reflect Jira's sprint history; issues in deleted sprints keep partial data.</li>
+<li>Team-managed projects: the fields work in JQL and the SprintStamp panel; they cannot be placed on team-managed screens.</li>
+<li>On uninstall Jira hides the fields; reinstalling within 30 days restores the values.</li></ul>
+<footer>SprintStamp is made by Madiaz. Jira is a trademark of Atlassian; SprintStamp is not made or endorsed by Atlassian. Last updated: December 2026.</footer></body></html>
