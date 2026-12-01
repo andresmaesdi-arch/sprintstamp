@@ -16,7 +16,7 @@
 <li><code>"Sprint Start Date" &gt;= startOfMonth(-1)</code></li>
 <li><code>"Last Removed From Sprint At" &gt;= -14d</code></li></ul>
 <h2>Known limits</h2><ul>
-<li>Values reflect Jira's sprint history; issues in deleted sprints keep partial data.</li>
+<li>The backfill finds issues that are currently in a sprint. An issue removed from every sprint before install gets <b>Last Removed From Sprint At</b> on its next sprint change.</li><li>Sprint deletions are not yet handled; affected issues refresh on their next sprint change.</li>
 <li>Team-managed projects: the fields work in JQL and the SprintStamp panel; they cannot be placed on team-managed screens.</li>
 <li>On uninstall Jira hides the fields; reinstalling within 30 days restores the values.</li></ul>
 <footer>SprintStamp is made by Madiaz. Jira is a trademark of Atlassian; SprintStamp is not made or endorsed by Atlassian. Last updated: December 2026.</footer></body></html>
